@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3차원 비전 발표자료</title>
+  <style>
+    :root {
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #52606d;
+      --accent: #b44d24;
+      --accent-soft: #f4d9ca;
+      --line: #e6ddd2;
+      --shadow: 0 20px 60px rgba(31, 41, 51, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(180, 77, 36, 0.10), transparent 28%),
+        linear-gradient(135deg, #f7f4ee 0%, #ece6db 100%);
+    }
+    .deck {
+      width: min(1120px, calc(100vw - 48px));
+      margin: 32px auto 80px;
+    }
+    .nav {
+      position: sticky;
+      top: 16px;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      border-radius: 22px;
+      background: rgba(255, 253, 248, 0.92);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 14px 40px rgba(31, 41, 51, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+    }
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--ink);
+      background: #f8eee7;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .nav a.active {
+      background: var(--accent);
+      color: white;
+    }
+    .hero, .card {
+      padding: 36px;
+      border-radius: 28px;
+      background: rgba(255, 253, 248, 0.96);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+    }
+    .hero { padding: 44px; }
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(36px, 6vw, 64px);
+      line-height: 1.05;
+    }
+    h2 {
+      margin: 0 0 16px;
+      font-size: clamp(24px, 3vw, 36px);
+    }
+    p, li {
+      font-size: 19px;
+      line-height: 1.75;
+    }
+    .hero p { max-width: 780px; color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 28px;
+    }
+    .card strong { color: var(--accent); }
+    .card p { margin: 0; }
+    .card-link {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: #f8eee7;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    @media (max-width: 860px) {
+      .deck { width: min(100vw - 20px, 1120px); margin-top: 10px; }
+      .hero, .card { padding: 24px; border-radius: 22px; }
+      .grid { grid-template-columns: 1fr; }
+      p, li { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+    <nav class="nav" aria-label="발표 페이지 네비게이션">
+      <a class="active" href="./index.html">개요</a>
+      <a href="./intrinsic.html">본질영상</a>
+      <a href="./stereo.html">스테레오</a>
+    </nav>
+
+    <section class="hero">
+      <span class="eyebrow">컴퓨터비전 발표자료</span>
+      <h1>3차원 비전<br>본질영상, 스테레오, 깊이 측정</h1>
+      <p>
+        발표 범위를 페이지 단위로 나눈 버전입니다. 상단 탑바에서 각 주제로 바로 이동할 수 있고,
+        이후 내용을 계속 추가해도 구조가 유지되도록 분리해두었습니다.
+      </p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>본질영상</h2>
+        <p>Barrow의 아이디어, 본질영상의 의미, 왜 복원이 어려운지를 정리한 페이지입니다.</p>
+        <a class="card-link" href="./intrinsic.html">페이지 열기</a>
+      </article>
+      <article class="card">
+        <h2>스테레오</h2>
+        <p>두 카메라, 대응점, 변위, 에피폴라 기하를 중심으로 확장할 페이지입니다.</p>
+        <a class="card-link" href="./stereo.html">페이지 열기</a>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

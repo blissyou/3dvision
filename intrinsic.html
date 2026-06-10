@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>본질영상 | 3차원 비전 발표자료</title>
+  <style>
+    :root {
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #52606d;
+      --accent: #b44d24;
+      --accent-soft: #f4d9ca;
+      --line: #e6ddd2;
+      --shadow: 0 20px 60px rgba(31, 41, 51, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(180, 77, 36, 0.10), transparent 28%),
+        linear-gradient(135deg, #f7f4ee 0%, #ece6db 100%);
+    }
+    .deck {
+      width: min(1120px, calc(100vw - 48px));
+      margin: 32px auto 80px;
+    }
+    .nav {
+      position: sticky;
+      top: 16px;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      border-radius: 22px;
+      background: rgba(255, 253, 248, 0.92);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 14px 40px rgba(31, 41, 51, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+    }
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--ink);
+      background: #f8eee7;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .nav a.active {
+      background: var(--accent);
+      color: white;
+    }
+    .hero, .slide {
+      padding: 36px;
+      border-radius: 28px;
+      background: rgba(255, 253, 248, 0.96);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+    }
+    .hero { padding: 44px; }
+    .slides {
+      display: grid;
+      gap: 28px;
+      margin-top: 28px;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(36px, 6vw, 64px);
+      line-height: 1.05;
+    }
+    h2 {
+      margin: 0 0 18px;
+      font-size: clamp(26px, 3vw, 38px);
+    }
+    p, li {
+      font-size: 19px;
+      line-height: 1.75;
+    }
+    .hero p, .lead, figcaption { color: var(--muted); }
+    .lead { font-size: 22px; margin-bottom: 18px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 26px;
+      align-items: start;
+    }
+    .two-col-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      padding: 22px;
+      border-radius: 22px;
+      background: #fffaf3;
+      border: 1px solid var(--line);
+    }
+    .card strong { color: var(--accent); }
+    .equation {
+      padding: 20px 24px;
+      border-left: 6px solid var(--accent);
+      background: linear-gradient(90deg, rgba(180, 77, 36, 0.10), transparent);
+      border-radius: 18px;
+      font-size: 26px;
+      font-weight: 700;
+    }
+    figure { margin: 0; }
+    figure img {
+      width: 100%;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: white;
+    }
+    figcaption { margin-top: 10px; font-size: 15px; }
+    ul { margin: 0; padding-left: 22px; }
+    @media (max-width: 860px) {
+      .deck { width: min(100vw - 20px, 1120px); margin-top: 10px; }
+      .hero, .slide { padding: 24px; border-radius: 22px; }
+      .grid-2, .two-col-list { grid-template-columns: 1fr; }
+      p, li { font-size: 17px; }
+      .equation { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+    <nav class="nav" aria-label="발표 페이지 네비게이션">
+      <a href="./index.html">개요</a>
+      <a class="active" href="./intrinsic.html">본질영상</a>
+      <a href="./stereo.html">스테레오</a>
+    </nav>
+
+    <section class="hero">
+      <span class="eyebrow">SECTION 01</span>
+      <h1>본질영상</h1>
+      <p>겉으로 보이는 명암 뒤에 숨어 있는 장면의 진짜 성질을 분리해서 이해하려는 접근입니다.</p>
+    </section>
+
+    <section class="slides">
+      <article class="slide">
+        <h2>본질영상이란 무엇인가</h2>
+        <p class="lead">영상의 밝기와 색은 물체 하나의 성질만이 아니라 여러 요인이 섞여 만들어집니다.</p>
+        <div class="grid-2">
+          <div class="card">
+            <p>조명, 그림자, 표면 방향, 거리 같은 요소가 함께 작용해 최종 명암 영상이 형성됩니다.</p>
+          </div>
+          <div class="card">
+            <p>그래서 컴퓨터 비전은 겉모습만 보는 것이 아니라, 반사율, 조명, 형상 같은 본질 요소를 분리하려고 합니다.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="slide">
+        <h2>Barrow의 아이디어</h2>
+        <p class="lead">명암 영상 하나는 단순한 밝기 정보가 아니라 여러 본질 요소가 결합된 결과입니다.</p>
+        <div class="equation">명암 영상(입력) = 여러 본질 요소가 결합된 결과</div>
+        <div class="two-col-list" style="margin-top: 22px;">
+          <div class="card"><strong>깊이 영상</strong><br>물체가 얼마나 떨어져 있는지 나타냄</div>
+          <div class="card"><strong>반사율 영상</strong><br>물체 고유의 색과 밝기 성질을 나타냄</div>
+          <div class="card"><strong>법선 벡터 영상</strong><br>표면이 어느 방향을 향하는지 나타냄</div>
+          <div class="card"><strong>조명 영상</strong><br>빛의 방향, 세기, 그림자 효과를 반영함</div>
+        </div>
+      </article>
+
+      <article class="slide">
+        <h2>그림으로 보는 Barrow의 아이디어</h2>
+        <div class="grid-2">
+          <figure>
+            <img src="./assets/barrow-idea.png" alt="Barrow의 본질 영상 분해 개념도">
+            <figcaption>입력 명암 영상을 깊이, 반사율, 법선 벡터, 조명 영상으로 분해하는 개념</figcaption>
+          </figure>
+          <div class="card">
+            <p>같은 밝기라도 원인은 다를 수 있습니다.</p>
+            <ul>
+              <li>원래 색이 밝을 수 있습니다.</li>
+              <li>조명을 강하게 받아서 밝을 수 있습니다.</li>
+              <li>표면이 빛을 향해 있어서 밝을 수 있습니다.</li>
+              <li>그래서 입력 영상만으로 원인을 바로 구분하기 어렵습니다.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="slide">
+        <h2>왜 어려운가</h2>
+        <p class="lead">입력은 하나인데 원인은 여러 개이기 때문입니다.</p>
+        <div class="grid-2">
+          <div class="card">
+            <strong>한 픽셀이 어두운 이유</strong>
+            <ul>
+              <li>원래 물체 색이 어두움</li>
+              <li>그림자가 생김</li>
+              <li>표면 방향이 빛을 덜 받음</li>
+              <li>반사 특성이 다름</li>
+              <li>물체 형상이 달라짐</li>
+            </ul>
+          </div>
+          <div class="card">
+            <strong>컴퓨터가 겪는 문제</strong>
+            <ul>
+              <li>관측 가능한 것은 최종 명암값뿐임</li>
+              <li>어떤 요인이 얼마나 섞였는지 직접 보이지 않음</li>
+              <li>같은 밝기라도 해석이 달라질 수 있음</li>
+              <li>정답이 하나로 정해지지 않는 경우가 많음</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="slide">
+        <h2>강한 제약조건과 그림자 제거</h2>
+        <p class="lead">본질영상 전체를 바로 복원하기 어려워서, 먼저 강한 제약조건을 두고 접근했습니다.</p>
+        <div class="grid-2">
+          <div class="card">
+            <strong>1. 강한 제약조건 하의 복원 시도</strong>
+            <ul>
+              <li>조명과 반사 특성을 단순한 모델로 가정함</li>
+              <li>명암을 조명과 반사율의 곱처럼 표현하려고 함</li>
+              <li>복잡한 현실 대신 제한된 상황에서 복원을 시도함</li>
+            </ul>
+          </div>
+          <div class="card">
+            <strong>2. 더 실용적인 단순화</strong>
+            <ul>
+              <li>그래도 본질영상 전체 복원은 여전히 어려움</li>
+              <li>그래서 문제를 더 좁힌 하위 문제로 접근함</li>
+              <li>대표적인 예가 조명 효과 중 하나인 그림자 제거임</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

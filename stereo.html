@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>스테레오 | 3차원 비전 발표자료</title>
+  <style>
+    :root {
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #52606d;
+      --accent: #b44d24;
+      --accent-soft: #f4d9ca;
+      --line: #e6ddd2;
+      --shadow: 0 20px 60px rgba(31, 41, 51, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(180, 77, 36, 0.10), transparent 28%),
+        linear-gradient(135deg, #f7f4ee 0%, #ece6db 100%);
+    }
+
+    .deck {
+      width: min(1120px, calc(100vw - 48px));
+      margin: 32px auto 80px;
+    }
+
+    .nav {
+      position: sticky;
+      top: 16px;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      border-radius: 22px;
+      background: rgba(255, 253, 248, 0.92);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 14px 40px rgba(31, 41, 51, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+    }
+
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--ink);
+      background: #f8eee7;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nav a.active {
+      background: var(--accent);
+      color: white;
+    }
+
+    .hero,
+    .slide {
+      padding: 36px;
+      border-radius: 28px;
+      background: rgba(255, 253, 248, 0.96);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+    }
+
+    .hero {
+      padding: 44px;
+    }
+
+    .slides {
+      display: grid;
+      gap: 28px;
+      margin-top: 28px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(36px, 6vw, 64px);
+      line-height: 1.05;
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: clamp(26px, 3vw, 38px);
+    }
+
+    p,
+    li {
+      font-size: 19px;
+      line-height: 1.75;
+    }
+
+    .hero p,
+    .lead {
+      color: var(--muted);
+    }
+
+    .lead {
+      font-size: 22px;
+      margin-bottom: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .two-col-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      padding: 22px;
+      border-radius: 22px;
+      background: #fffaf3;
+      border: 1px solid var(--line);
+    }
+
+    .card strong {
+      color: var(--accent);
+    }
+
+    .equation {
+      padding: 20px 24px;
+      border-left: 6px solid var(--accent);
+      background: linear-gradient(90deg, rgba(180, 77, 36, 0.10), transparent);
+      border-radius: 18px;
+      font-size: 25px;
+      font-weight: 700;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    .sim-wrap {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .controls {
+      display: grid;
+      gap: 16px;
+    }
+
+    .control {
+      padding: 18px;
+      border-radius: 18px;
+      background: #fffaf3;
+      border: 1px solid var(--line);
+    }
+
+    .control label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .control input {
+      width: 100%;
+    }
+
+    .sim-note {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .sim-stage {
+      padding: 18px;
+      border-radius: 22px;
+      background: #fffaf3;
+      border: 1px solid var(--line);
+    }
+
+    .stereo-demo {
+      display: grid;
+      gap: 18px;
+    }
+
+    .scene-card,
+    .image-card {
+      padding: 16px;
+      border-radius: 20px;
+      background: #fffdf8;
+      border: 1px solid var(--line);
+    }
+
+    .scene-title,
+    .image-title {
+      margin: 0 0 12px;
+      text-align: center;
+      color: #7b341e;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .scene-box {
+      position: relative;
+      height: 260px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #fbf5ef 0%, #f7efe7 100%);
+      border: 1px solid #e6ddd2;
+      overflow: hidden;
+    }
+
+    .scene-ground {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 34px;
+      border-top: 2px solid #d8cabd;
+    }
+
+    .camera {
+      position: absolute;
+      width: 48px;
+      height: 30px;
+      border-radius: 12px;
+      background: #1d4ed8;
+      bottom: 48px;
+      transform: translateX(-50%);
+      box-shadow: 0 8px 18px rgba(29, 78, 216, 0.18);
+    }
+
+    .camera::before {
+      content: "";
+      position: absolute;
+      right: -8px;
+      top: 8px;
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      background: #1e40af;
+    }
+
+    .camera-label {
+      position: absolute;
+      bottom: 18px;
+      transform: translateX(-50%);
+      color: #1d4ed8;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .object-point {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #b44d24;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 8px rgba(180, 77, 36, 0.12);
+    }
+
+    .object-label {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      color: #b44d24;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .ray {
+      position: absolute;
+      height: 2px;
+      background: #cbd5e1;
+      transform-origin: left center;
+    }
+
+    .image-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .image-box {
+      position: relative;
+      height: 220px;
+      border-radius: 16px;
+      background: #f7efe7;
+      border: 1px solid #e6ddd2;
+      overflow: hidden;
+    }
+
+    .image-box::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 12px;
+      bottom: 12px;
+      border-left: 1px dashed #d8cabd;
+      transform: translateX(-50%);
+    }
+
+    .image-box::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      top: 50%;
+      border-top: 1px dashed #e2d8ce;
+      transform: translateY(-50%);
+    }
+
+    .point {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: #059669;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 6px rgba(5, 150, 105, 0.12);
+    }
+
+    .point-label {
+      position: absolute;
+      top: 68px;
+      transform: translateX(-50%);
+      color: #059669;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .offset-line {
+      position: absolute;
+      top: 50%;
+      height: 0;
+      border-top: 2px solid #0f766e;
+      transform: translateY(-50%);
+    }
+
+    .x-value {
+      margin: 12px 0 0;
+      text-align: center;
+      color: #059669;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .image-note {
+      margin: 6px 0 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .sim-summary {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    @media (max-width: 860px) {
+      .deck {
+        width: min(100vw - 20px, 1120px);
+        margin-top: 10px;
+      }
+
+      .hero,
+      .slide {
+        padding: 24px;
+        border-radius: 22px;
+      }
+
+      .grid-2,
+      .two-col-list,
+      .sim-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .image-row {
+        grid-template-columns: 1fr;
+      }
+
+      p,
+      li {
+        font-size: 17px;
+      }
+
+      .equation {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+    <nav class="nav" aria-label="발표 페이지 네비게이션">
+      <a href="./index.html">개요</a>
+      <a href="./intrinsic.html">본질영상</a>
+      <a class="active" href="./stereo.html">스테레오</a>
+    </nav>
+
+    <section class="hero">
+      <span class="eyebrow">SECTION 02</span>
+      <h1>스테레오</h1>
+      <p>
+        스테레오는 두 카메라에서 얻은 영상을 비교해 거리 정보를 구하는 방법입니다.
+        사람의 두 눈으로 깊이를 느끼는 원리와 비슷하게 이해하면 됩니다.
+      </p>
+    </section>
+
+    <section class="slides">
+      <article class="slide">
+        <h2>스테레오란 무엇인가</h2>
+        <p class="lead">
+          같은 물체를 두 위치에서 바라보면, 영상 속 위치가 조금씩 달라집니다.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <p>
+              왼쪽 카메라와 오른쪽 카메라가 같은 장면을 찍으면,
+              같은 점이라도 두 영상에서 나타나는 위치가 완전히 같지 않습니다.
+            </p>
+          </div>
+          <div class="card">
+            <p>
+              이 위치 차이를 이용하면 물체가 카메라에서 얼마나 떨어져 있는지 추정할 수 있습니다.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="slide">
+        <h2>왜 카메라가 두 대 필요한가</h2>
+        <p class="lead">
+          한 장의 영상만으로는 깊이를 확정하기 어렵기 때문입니다.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <strong>카메라 한 대일 때</strong>
+            <ul>
+              <li>영상 평면 위 위치는 알 수 있음</li>
+              <li>하지만 실제 공간에서 얼마나 멀리 있는지는 확정하기 어려움</li>
+              <li>즉 깊이는 여러 가능성 중 하나로만 남음</li>
+            </ul>
+          </div>
+          <div class="card">
+            <strong>카메라 두 대일 때</strong>
+            <ul>
+              <li>같은 점을 두 방향에서 관찰 가능</li>
+              <li>두 영상의 차이를 비교할 수 있음</li>
+              <li>그래서 깊이를 더 구체적으로 추정할 수 있음</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="slide">
+        <h2>대응점과 변위</h2>
+        <p class="lead">
+          스테레오의 핵심은 두 영상에서 같은 물체의 같은 점을 찾는 것입니다.
+        </p>
+        <div class="equation">같은 점 찾기 = 대응점 매칭, 위치 차이 = 변위(disparity)</div>
+        <div class="two-col-list" style="margin-top: 22px;">
+          <div class="card">
+            <strong>대응점</strong><br>
+            왼쪽 영상의 한 점과 오른쪽 영상에서 같은 실제 점에 해당하는 위치
+          </div>
+          <div class="card">
+            <strong>변위</strong><br>
+            같은 점이 두 영상에서 얼마나 떨어져 보이는지를 나타내는 값
+          </div>
+          <div class="card">
+            <strong>변위가 클수록</strong><br>
+            물체가 카메라에 더 가깝다고 볼 수 있음
+          </div>
+          <div class="card">
+            <strong>변위가 작을수록</strong><br>
+            물체가 더 멀리 있다고 볼 수 있음
+          </div>
+        </div>
+      </article>
+
+      <article class="slide">
+        <h2>스테레오의 핵심 정리</h2>
+        <div class="two-col-list">
+          <div class="card">
+            <strong>입력</strong><br>
+            같은 장면을 촬영한 두 장의 영상
+          </div>
+          <div class="card">
+            <strong>핵심 작업</strong><br>
+            두 영상에서 같은 점의 대응점 찾기
+          </div>
+          <div class="card">
+            <strong>계산 요소</strong><br>
+            대응점의 위치 차이인 변위 계산
+          </div>
+          <div class="card">
+            <strong>결과</strong><br>
+            변위를 이용한 물체의 깊이 추정
+          </div>
+        </div>
+      </article>
+
+      <article class="slide">
+        <h2>스테레오 기하 시뮬레이션</h2>
+        <p class="lead">
+          깊이와 카메라 간격을 바꾸면 왼쪽 영상과 오른쪽 영상에서 점의 위치가 어떻게 달라지는지 바로 볼 수 있습니다.
+        </p>
+        <div class="sim-wrap">
+          <div class="controls">
+            <div class="control">
+              <label for="depthRange">
+                <span>깊이 Z</span>
+                <span id="depthValue">6.0</span>
+              </label>
+              <input id="depthRange" type="range" min="2" max="12" step="0.1" value="6">
+            </div>
+            <div class="control">
+              <label for="baselineRange">
+                <span>카메라 간격 B</span>
+                <span id="baselineValue">2.0</span>
+              </label>
+              <input id="baselineRange" type="range" min="1" max="4" step="0.1" value="2">
+            </div>
+            <div class="control">
+              <label for="focalRange">
+                <span>초점거리 f</span>
+                <span id="focalValue">120</span>
+              </label>
+              <input id="focalRange" type="range" min="80" max="180" step="1" value="120">
+            </div>
+            <div class="control">
+              <label for="worldXRange">
+                <span>물체의 좌우 위치 X</span>
+                <span id="worldXValue">1.2</span>
+              </label>
+              <input id="worldXRange" type="range" min="-3" max="3" step="0.1" value="1.2">
+            </div>
+            <div class="card">
+              <strong>실시간 계산</strong>
+              <p id="simReadout" class="sim-summary"></p>
+            </div>
+          </div>
+
+          <div class="sim-stage">
+            <div class="stereo-demo">
+              <div class="scene-card">
+                <p class="scene-title">3차원 장면</p>
+                <div class="scene-box">
+                  <div class="scene-ground"></div>
+                  <div class="camera" id="camLeft"></div>
+                  <div class="camera" id="camRight"></div>
+                  <div class="camera-label" id="camLeftLabel">왼쪽 카메라</div>
+                  <div class="camera-label" id="camRightLabel">오른쪽 카메라</div>
+                  <div class="object-point" id="objectPoint"></div>
+                  <div class="object-label" id="objectLabel">물체 P</div>
+                  <div class="ray" id="rayLeft"></div>
+                  <div class="ray" id="rayRight"></div>
+                </div>
+              </div>
+
+              <div class="image-row">
+                <div class="image-card">
+                  <p class="image-title">한 대 카메라 영상</p>
+                  <div class="image-box">
+                    <div class="offset-line" id="monoGuide"></div>
+                    <div class="point" id="monoPoint"></div>
+                    <div class="point-label" id="monoLabel">P</div>
+                  </div>
+                  <p class="x-value" id="monoValue">x = 0.0</p>
+                  <p class="image-note">카메라 한 대만 있으면 점의 위치는 보이지만 깊이는 확정하기 어렵다.</p>
+                </div>
+
+                <div class="image-card">
+                  <p class="image-title">왼쪽 영상</p>
+                  <div class="image-box">
+                    <div class="offset-line" id="leftGuide"></div>
+                    <div class="point" id="leftPoint"></div>
+                    <div class="point-label" id="leftLabel">P'</div>
+                  </div>
+                  <p class="x-value" id="leftValue">xL = 0.0</p>
+                  <p class="image-note">왼쪽 카메라에서 본 같은 점의 위치</p>
+                </div>
+
+                <div class="image-card">
+                  <p class="image-title">오른쪽 영상</p>
+                  <div class="image-box">
+                    <div class="offset-line" id="rightGuide"></div>
+                    <div class="point" id="rightPoint"></div>
+                    <div class="point-label" id="rightLabel">P"</div>
+                  </div>
+                  <p class="x-value" id="rightValue">xR = 0.0</p>
+                  <p class="image-note">오른쪽 카메라에서 본 같은 점의 위치</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+  <script>
+    const depthRange = document.getElementById("depthRange");
+    const baselineRange = document.getElementById("baselineRange");
+    const focalRange = document.getElementById("focalRange");
+    const worldXRange = document.getElementById("worldXRange");
+
+    const depthValue = document.getElementById("depthValue");
+    const baselineValue = document.getElementById("baselineValue");
+    const focalValue = document.getElementById("focalValue");
+    const worldXValue = document.getElementById("worldXValue");
+    const simReadout = document.getElementById("simReadout");
+    const sceneBox = document.querySelector(".scene-box");
+    const camLeft = document.getElementById("camLeft");
+    const camRight = document.getElementById("camRight");
+    const camLeftLabel = document.getElementById("camLeftLabel");
+    const camRightLabel = document.getElementById("camRightLabel");
+    const objectPoint = document.getElementById("objectPoint");
+    const objectLabel = document.getElementById("objectLabel");
+    const rayLeft = document.getElementById("rayLeft");
+    const rayRight = document.getElementById("rayRight");
+    const monoPoint = document.getElementById("monoPoint");
+    const monoGuide = document.getElementById("monoGuide");
+    const monoLabel = document.getElementById("monoLabel");
+    const monoValue = document.getElementById("monoValue");
+    const leftPoint = document.getElementById("leftPoint");
+    const rightPoint = document.getElementById("rightPoint");
+    const leftGuide = document.getElementById("leftGuide");
+    const rightGuide = document.getElementById("rightGuide");
+    const leftLabel = document.getElementById("leftLabel");
+    const rightLabel = document.getElementById("rightLabel");
+    const leftValue = document.getElementById("leftValue");
+    const rightValue = document.getElementById("rightValue");
+
+    function draw() {
+      const Z = parseFloat(depthRange.value);
+      const B = parseFloat(baselineRange.value);
+      const f = parseFloat(focalRange.value);
+      const X = parseFloat(worldXRange.value);
+
+      depthValue.textContent = Z.toFixed(1);
+      baselineValue.textContent = B.toFixed(1);
+      focalValue.textContent = f.toFixed(0);
+      worldXValue.textContent = X.toFixed(1);
+
+      const xMono = (f * X) / Z;
+      const xLeft = (f * (X + B / 2)) / Z;
+      const xRight = (f * (X - B / 2)) / Z;
+      const disparity = xLeft - xRight;
+      const monoOffset = Math.max(-56, Math.min(56, xMono));
+      const leftOffset = Math.max(-56, Math.min(56, xLeft));
+      const rightOffset = Math.max(-56, Math.min(56, xRight));
+      const sceneCenterX = 50;
+      const sceneSpread = Math.min(18, B * 5);
+      const leftCamPercent = sceneCenterX - sceneSpread;
+      const rightCamPercent = sceneCenterX + sceneSpread;
+      const objectPercentX = Math.max(18, Math.min(82, sceneCenterX + X * 8));
+      const objectPercentY = Math.max(16, Math.min(60, 18 + Z * 4.2));
+
+      simReadout.textContent =
+        `한 대 카메라에서는 점의 위치 x만 보입니다. 두 대 카메라를 쓰면 왼쪽 위치 xL과 오른쪽 위치 xR의 차이 d를 비교할 수 있고, 깊이 Z가 작아질수록 d는 커집니다. 현재 x = ${xMono.toFixed(1)}, xL = ${xLeft.toFixed(1)}, xR = ${xRight.toFixed(1)}, d = ${disparity.toFixed(1)} 입니다.`;
+
+      camLeft.style.left = `${leftCamPercent}%`;
+      camRight.style.left = `${rightCamPercent}%`;
+      camLeftLabel.style.left = `${leftCamPercent}%`;
+      camRightLabel.style.left = `${rightCamPercent}%`;
+      objectPoint.style.left = `${objectPercentX}%`;
+      objectPoint.style.top = `${objectPercentY}%`;
+      objectLabel.style.left = `${objectPercentX}%`;
+      objectLabel.style.top = `calc(${objectPercentY}% - 20px)`;
+
+      const sceneWidthPx = sceneBox.clientWidth;
+      const sceneHeightPx = sceneBox.clientHeight;
+      const objectX = (objectPercentX / 100) * sceneWidthPx;
+      const objectY = (objectPercentY / 100) * sceneHeightPx;
+      const leftCamX = (leftCamPercent / 100) * sceneWidthPx;
+      const rightCamX = (rightCamPercent / 100) * sceneWidthPx;
+      const camY = sceneHeightPx * 0.72;
+
+      function setRay(el, x1, y1, x2, y2) {
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const length = Math.sqrt(dx * dx + dy * dy);
+        el.style.left = `${x1}px`;
+        el.style.top = `${y1}px`;
+        el.style.width = `${length}px`;
+        el.style.transform = `rotate(${Math.atan2(dy, dx)}rad)`;
+      }
+
+      setRay(rayLeft, leftCamX, camY, objectX, objectY);
+      setRay(rayRight, rightCamX, camY, objectX, objectY);
+
+      monoPoint.style.left = `calc(50% + ${monoOffset}px)`;
+      leftPoint.style.left = `calc(50% + ${leftOffset}px)`;
+      rightPoint.style.left = `calc(50% + ${rightOffset}px)`;
+      monoGuide.style.left = "50%";
+      monoGuide.style.width = `${Math.abs(monoOffset)}px`;
+      monoGuide.style.transform = monoOffset >= 0 ? "translateY(-50%)" : "translate(-100%, -50%)";
+      leftGuide.style.left = "50%";
+      leftGuide.style.width = `${Math.abs(leftOffset)}px`;
+      leftGuide.style.transform = leftOffset >= 0 ? "translateY(-50%)" : "translate(-100%, -50%)";
+      rightGuide.style.left = "50%";
+      rightGuide.style.width = `${Math.abs(rightOffset)}px`;
+      rightGuide.style.transform = rightOffset >= 0 ? "translateY(-50%)" : "translate(-100%, -50%)";
+
+      monoLabel.style.left = `calc(50% + ${monoOffset}px)`;
+      leftLabel.style.left = `calc(50% + ${leftOffset}px)`;
+      monoLabel.style.top = "72px";
+      leftLabel.style.top = "72px";
+      rightLabel.style.left = `calc(50% + ${rightOffset}px)`;
+      rightLabel.style.top = "72px";
+
+      monoValue.textContent = `x = ${xMono.toFixed(1)}`;
+      leftValue.textContent = `xL = ${xLeft.toFixed(1)}`;
+      rightValue.textContent = `xR = ${xRight.toFixed(1)}`;
+    }
+
+    [depthRange, baselineRange, focalRange, worldXRange].forEach((input) => {
+      input.addEventListener("input", draw);
+    });
+
+    window.addEventListener("resize", draw);
+    draw();
+  </script>
+</body>
+</html>

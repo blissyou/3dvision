@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>깊이 측정 | 3차원 비전 발표자료</title>
+  <style>
+    :root {
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #52606d;
+      --accent: #b44d24;
+      --accent-soft: #f4d9ca;
+      --shadow: 0 20px 60px rgba(31, 41, 51, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(180, 77, 36, 0.10), transparent 28%),
+        linear-gradient(135deg, #f7f4ee 0%, #ece6db 100%);
+    }
+    .deck {
+      width: min(1120px, calc(100vw - 48px));
+      margin: 32px auto 80px;
+    }
+    .nav {
+      position: sticky;
+      top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      border-radius: 22px;
+      background: rgba(255, 253, 248, 0.92);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 14px 40px rgba(31, 41, 51, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+    }
+    .nav a {
+      padding: 10px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--ink);
+      background: #f8eee7;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .nav a.active {
+      background: var(--accent);
+      color: white;
+    }
+    .hero, .card {
+      padding: 36px;
+      border-radius: 28px;
+      background: rgba(255, 253, 248, 0.96);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+    }
+    .hero { padding: 44px; }
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(36px, 6vw, 64px);
+      line-height: 1.05;
+    }
+    p {
+      font-size: 19px;
+      line-height: 1.75;
+    }
+    .hero p, .card p { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="deck">
+    <section class="hero">
+      <span class="eyebrow">SECTION 03</span>
+      <h1>깊이 측정</h1>
+      <p>이 페이지는 깊이 측정 내용을 채워 넣을 자리입니다. 이후 투영 기하, 스테레오 기하, 변위와 깊이 관계를 추가하면 됩니다.</p>
+    </section>
+
+    <section style="margin-top: 28px;">
+      <article class="card">
+        <p>다음 작업에서 이 페이지에 깊이 계산식과 설명 슬라이드를 추가하면 됩니다.</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
